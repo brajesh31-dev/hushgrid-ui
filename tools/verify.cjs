@@ -89,13 +89,30 @@ const server=http.createServer((req,res)=>{
       assert.equal(await mask.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(maskErrors,[]);
       await mask.close();
       console.log('Data Mask browser behavior and exported bytes passed',size);
+      const replay=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      const replayErrors=[];replay.on('pageerror',e=>replayErrors.push(e.message));replay.on('response',r=>{if(r.status()>=400)replayErrors.push(r.status()+': '+r.url())});
+      await replay.goto('http://127.0.0.1:'+server.address().port+'/replay-buffer/index.html');
+      assert.equal(await replay.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      await replay.getByRole('button',{name:'10 Four packets arrived'}).count();
+      await replay.locator('.event').nth(3).click();
+      assert.equal(await replay.locator('#clock').textContent(),'00:10');assert.equal(await replay.locator('#queued').textContent(),'6');assert.equal(await replay.locator('#processed').textContent(),'1');assert.equal(await replay.locator('#relay').textContent(),'Offline');
+      await replay.locator('#position').focus();await replay.keyboard.press('Home');assert.equal(await replay.locator('#queued').textContent(),'0');assert.equal(await replay.locator('#relay').textContent(),'Online');
+      await replay.getByRole('button',{name:'+ Event'}).click();assert.equal(await replay.locator('#clock').textContent(),'00:02');
+      await replay.locator('#speed').selectOption('4');await replay.getByRole('button',{name:'Play',exact:true}).click();
+      await replay.waitForFunction(()=>Number(document.querySelector('#position').value)>2);await replay.getByRole('button',{name:'Pause',exact:true}).click();
+      const stopped=await replay.locator('#position').inputValue();await replay.waitForTimeout(400);assert.equal(await replay.locator('#position').inputValue(),stopped);
+      await replay.locator('#position').focus();await replay.keyboard.press('End');assert.equal(await replay.locator('#queued').textContent(),'1');assert.equal(await replay.locator('#processed').textContent(),'8');
+      await replay.getByRole('button',{name:'− Event'}).click();assert.equal(await replay.locator('#clock').textContent(),'00:22');
+      await replay.getByRole('button',{name:'Reset',exact:true}).click();assert.equal(await replay.locator('#clock').textContent(),'00:00');
+      assert.equal(await replay.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(replayErrors,[]);
+      await replay.close();console.log('Replay Buffer reconstructed event history passed',size);
     }
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-    assert.equal(await gallery.locator('.card').count(),3);
+    assert.equal(await gallery.locator('.card').count(),4);
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
-    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),3);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),4);
     assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
