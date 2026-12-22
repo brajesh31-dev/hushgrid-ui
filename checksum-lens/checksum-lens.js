@@ -9,6 +9,7 @@
   function status(text,state){$('match').textContent=text;root.dataset.state=state;}
   function compare(){
     const expected=$('expected').value.trim().toLowerCase();
+    $('reference').value=expected||'No reference';
     if(!digest)return;
     if(!expected)status('Digest calculated. Enter a reference to compare.','ready');
     else if(!/^[a-f0-9]{64}$/.test(expected))status('Expected digest must contain 64 hexadecimal characters.','error');
@@ -17,6 +18,7 @@
     root.dispatchEvent(new CustomEvent('hushgrid-checksum-change',{bubbles:true,detail:{digest,bytes:length,comparison:expected&&/^[a-f0-9]{64}$/.test(expected)?expected===digest:null}}));
   }
   function invalidate(){
+    $('reference').value=$('expected').value.trim().toLowerCase()||'No reference';
     revision++;digest='';length=0;running=false;$('digest').value='';$('bytes').textContent='0 BYTES';$('copy').disabled=true;$('calculate').disabled=false;
     status('Input changed. Calculate again.','idle');
   }
