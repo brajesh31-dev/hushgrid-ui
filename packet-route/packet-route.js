@@ -81,7 +81,7 @@
       button.classList.toggle('in-route',path.includes(id));
       button.classList.toggle('endpoint',id===origin.value||id===destination.value);
       button.setAttribute('aria-pressed',String(blocked.has(id)));
-      button.setAttribute('aria-label',byId.get(id).name+' relay offline'+(blocked.has(id)?' (currently offline)':' (currently online)'));
+      button.setAttribute('aria-label',byId.get(id).name+' relay offline');
     }
     $('route').textContent=result?path.map(id=>byId.get(id).name).join(' → '):'No available route';
     $('latency').textContent=result?result.latency+' ms':'—';
