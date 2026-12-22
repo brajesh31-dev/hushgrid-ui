@@ -143,13 +143,36 @@ const server=http.createServer((req,res)=>{
       await policy.getByRole('button',{name:'Restore example'}).click();assert.equal(await policy.locator('#effective-count').textContent(),'1 of 5 capabilities allowed.');
       assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(policyErrors,[]);await policy.close();
       console.log('Permission Lattice inheritance and explicit overrides passed',size);
+      const dispatch=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      const dispatchErrors=[];dispatch.on('pageerror',e=>dispatchErrors.push(e.message));dispatch.on('response',r=>{if(r.status()>=400)dispatchErrors.push(r.status()+': '+r.url())});
+      await dispatch.goto('http://127.0.0.1:'+server.address().port+'/dispatch-queue/index.html');
+      assert.equal(await dispatch.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      await dispatch.getByRole('button',{name:'Move Verify manifest up'}).click();
+      await dispatch.getByRole('button',{name:'Move Verify manifest up'}).click();
+      assert.equal(await dispatch.locator('#jobs .job-name').first().textContent(),'Verify manifest');
+      await dispatch.getByRole('button',{name:'Cancel Render thumbnail'}).click();
+      assert.equal(await dispatch.locator('#waiting').textContent(),'2 waiting');
+      await dispatch.getByRole('button',{name:'Requeue Render thumbnail'}).click();
+      assert.equal(await dispatch.locator('#waiting').textContent(),'3 waiting');
+      await dispatch.getByLabel('Add job').fill('Audit result');await dispatch.getByRole('button',{name:'Add',exact:true}).click();assert.equal(await dispatch.locator('#waiting').textContent(),'4 waiting');
+      await dispatch.getByRole('button',{name:'Start queue'}).click();assert.equal(await dispatch.locator('#current').textContent(),'Verify manifest');
+      await dispatch.waitForFunction(()=>document.querySelector('#progress').value>=5);await dispatch.getByRole('button',{name:'Pause',exact:true}).click();
+      const progress=await dispatch.locator('#progress').getAttribute('value');await dispatch.waitForTimeout(350);assert.equal(await dispatch.locator('#progress').getAttribute('value'),progress);
+      await dispatch.getByRole('button',{name:'Resume',exact:true}).click();
+      await dispatch.waitForFunction(()=>document.querySelector('#history').textContent.includes('Verify manifestCompleted'));
+      assert.equal(await dispatch.locator('#current').textContent(),'Index archive');
+      await dispatch.getByRole('button',{name:'Cancel active'}).click();assert.equal(await dispatch.locator('#current').textContent(),'Render thumbnail');
+      assert.ok((await dispatch.locator('#history').textContent()).includes('Index archiveCancelled'));
+      await dispatch.getByRole('button',{name:'Reset example'}).click();assert.equal(await dispatch.locator('#waiting').textContent(),'3 waiting');
+      assert.equal(await dispatch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(dispatchErrors,[]);
+      await dispatch.close();console.log('Dispatch Queue actual processing, pause and requeue passed',size);
     }
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-    assert.equal(await gallery.locator('.card').count(),6);
+    assert.equal(await gallery.locator('.card').count(),7);
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
-    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),6);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),7);
     assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
