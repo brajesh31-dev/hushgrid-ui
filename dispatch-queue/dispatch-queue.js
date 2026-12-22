@@ -7,7 +7,7 @@
   function action(text,label,id,fn,disabled=false){
     const button=document.createElement('button');button.type='button';button.textContent=text;button.setAttribute('aria-label',label);button.dataset.focus=id;button.disabled=disabled;button.addEventListener('click',fn);return button;
   }
-  function restoreFocus(){const id=document.activeElement?.dataset.focus;return ()=>{if(id){const target=[...root.querySelectorAll('[data-focus]')].find(b=>b.dataset.focus===id&&!b.disabled);(target||$('run')).focus()}}}
+  function restoreFocus(){const id=document.activeElement?.dataset.focus;return ()=>{if(id){const target=[...root.querySelectorAll('[data-focus]')].find(b=>b.dataset.focus===id&&!b.disabled);(target||(!$('run').disabled?$('run'):$('name'))).focus()}}}
   function announce(text){$('status').textContent=text}
   function refresh(){
     const refocus=restoreFocus();const list=$('jobs');list.replaceChildren();
@@ -36,7 +36,7 @@
     paintProgress();refocus();
     root.dispatchEvent(new CustomEvent('hushgrid-queue-change',{bubbles:true,detail:{waiting:queue.map(j=>({...j})),current:current?{...current}:null,history:history.map(j=>({...j})),running,paused}}));
   }
-  function paintProgress(){const value=current?Math.min(100,Math.floor((1-remaining/duration)*100)):0;$('progress').value=value;$('percent').value=value+'%'}
+  function paintProgress(){const value=current?Math.min(100,Math.floor((1-remaining/duration)*100)):0;$('progress').value=value;$('percent').value=value+'%';const capsule=root.querySelector('.capsule');capsule.hidden=!current;capsule.style.left=(15+69*value/100)+'%';capsule.style.top=(38-18*value/100)+'%'}
   function clearTimer(){cancelAnimationFrame(frame);last=0}
   function beginNext(){
     current=queue.shift()||null;remaining=duration;paused=false;last=0;running=Boolean(current);
