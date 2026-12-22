@@ -14,7 +14,8 @@
     const col=document.createElement('div');col.className='rule';const title=document.createElement('strong');title.textContent=rule.title;
     const desc=document.createElement('small');desc.textContent=rule.description;
     const status=document.createElement('span');status.className='rule-status';
-    col.append(title,desc,status);$('rules').append(col);columns.push({col,status});
+    const lamp=document.createElement('span');lamp.className='lamp';$('indicators').append(lamp);
+    col.append(title,desc,status);$('rules').append(col);columns.push({col,status,lamp});
   }
   let data=null,valid=false;
   function check(){
@@ -29,6 +30,7 @@
       if(ok)count++;
       columns[i].col.dataset.state=!object?'untested':ok?'pass':'fail';
       columns[i].status.textContent=!object?'NOT TESTED':ok?'PASS':'FAIL';
+      columns[i].lamp.dataset.state=columns[i].col.dataset.state;columns[i].lamp.textContent=!object?'·':ok?'✓':'×';
       return {key:rule.key,passed:Boolean(ok)};
     });
     valid=object&&count===rules.length;if(valid)data=parsed;
