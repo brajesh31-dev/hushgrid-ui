@@ -5,7 +5,7 @@
 <div class="controls"><label>Origin<select id="origin"></select></label><button id="reverse" type="button" aria-label="Reverse origin and destination">⇄</button><label>Destination<select id="destination"></select></label></div>
 <div class="map" aria-label="Illustrated relay map">
 <img src="assets/relay-city.webp" alt="" decoding="async">
-<svg id="routes" viewBox="0 0 600 330" aria-hidden="true"></svg>
+<svg id="routes" viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="nodes" class="nodes"></div>
 </div>
 <div class="readout" aria-live="polite"><div><span>ROUTE</span><strong id="route"></strong></div><div><span>MODEL LATENCY</span><strong id="latency"></strong></div></div>
