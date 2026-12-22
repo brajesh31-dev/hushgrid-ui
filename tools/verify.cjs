@@ -185,6 +185,10 @@ const server=http.createServer((req,res)=>{
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     assert.equal(await gallery.locator('.card').count(),8);
+    const routeFrame=gallery.frameLocator('iframe[title="Packet Route interactive demo"]');
+    await routeFrame.getByRole('button',{name:'Braid relay offline'}).click();
+    assert.equal(await routeFrame.locator('#route').textContent(),'Aster → Cinder → Echo → Flux');
+    await gallery.locator('.card[data-slug=packet-route] iframe').evaluate(frame=>{if(frame.contentDocument.documentElement.scrollHeight>frame.clientHeight+2)throw new Error('embedded demo overflows vertically')});
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
     await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),8);
