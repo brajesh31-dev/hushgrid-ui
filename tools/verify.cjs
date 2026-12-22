@@ -106,13 +106,31 @@ const server=http.createServer((req,res)=>{
       await replay.getByRole('button',{name:'Reset',exact:true}).click();assert.equal(await replay.locator('#clock').textContent(),'00:00');
       assert.equal(await replay.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(replayErrors,[]);
       await replay.close();console.log('Replay Buffer reconstructed event history passed',size);
+      const lens=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      const lensErrors=[];lens.on('pageerror',e=>lensErrors.push(e.message));lens.on('response',r=>{if(r.status()>=400)lensErrors.push(r.status()+': '+r.url())});
+      const hello='2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824';
+      await lens.goto('http://127.0.0.1:'+server.address().port+'/checksum-lens/index.html');
+      await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='match');
+      assert.equal(await lens.locator('#digest').textContent(),hello);
+      assert.equal(await lens.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      await lens.getByLabel('Expected SHA-256 (optional)').fill('f'.repeat(64));assert.equal(await lens.locator('#checksum-lens').getAttribute('data-state'),'mismatch');
+      await lens.getByLabel('Expected SHA-256 (optional)').fill(hello.toUpperCase());assert.equal(await lens.locator('#checksum-lens').getAttribute('data-state'),'match');
+      await lens.getByLabel('Text to hash').fill('');assert.equal(await lens.locator('#digest').textContent(),'');
+      await lens.getByRole('button',{name:'Calculate digest'}).click();await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='mismatch');
+      assert.equal(await lens.locator('#digest').textContent(),'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+      await lens.getByRole('radio',{name:'File',exact:true}).check();await lens.locator('#file').setInputFiles({name:'sample.txt',mimeType:'text/plain',buffer:Buffer.from('hello')});
+      await lens.getByRole('button',{name:'Calculate digest'}).click();await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='match');
+      assert.equal(await lens.locator('#digest').textContent(),hello);
+      await lens.getByRole('button',{name:'Restore example'}).click();await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='match');
+      assert.equal(await lens.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(lensErrors,[]);await lens.close();
+      console.log('Checksum Lens verified real text and file SHA-256',size);
     }
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-    assert.equal(await gallery.locator('.card').count(),4);
+    assert.equal(await gallery.locator('.card').count(),5);
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
-    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),4);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),5);
     assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
