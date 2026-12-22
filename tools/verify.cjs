@@ -166,13 +166,29 @@ const server=http.createServer((req,res)=>{
       await dispatch.getByRole('button',{name:'Reset example'}).click();assert.equal(await dispatch.locator('#waiting').textContent(),'3 waiting');
       assert.equal(await dispatch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(dispatchErrors,[]);
       await dispatch.close();console.log('Dispatch Queue actual processing, pause and requeue passed',size);
+      const forge=await browser.newPage({viewport:{width:size,height:900},acceptDownloads:true,reducedMotion:size===320?'reduce':'no-preference'});
+      const forgeErrors=[];forge.on('pageerror',e=>forgeErrors.push(e.message));forge.on('response',r=>{if(r.status()>=400)forgeErrors.push(r.status()+': '+r.url())});
+      await forge.goto('http://127.0.0.1:'+server.address().port+'/schema-forge/index.html');
+      assert.equal(await forge.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      assert.equal(await forge.locator('.rule[data-state=pass]').count(),4);
+      await forge.getByLabel('JSON payload').fill('{');assert.equal(await forge.locator('.rule[data-state=untested]').count(),4);assert.equal(await forge.locator('#download').isDisabled(),true);
+      await forge.getByLabel('JSON payload').fill('[]');assert.equal(await forge.locator('#format').isDisabled(),false);assert.equal(await forge.locator('#download').isDisabled(),true);
+      await forge.getByLabel('JSON payload').fill(JSON.stringify({id:'',priority:7,enabled:'true',tags:['ok']}));assert.equal(await forge.locator('.rule[data-state=fail]').count(),3);
+      const payload={id:'JOB-9',priority:5,enabled:false,tags:[],extra:42};
+      await forge.getByLabel('JSON payload').fill(JSON.stringify(payload));assert.equal(await forge.locator('.lamp[data-state=pass]').count(),4);
+      await forge.getByRole('button',{name:'Format JSON'}).click();assert.equal(await forge.locator('#payload').inputValue(),JSON.stringify(payload,null,2));
+      const forgePending=forge.waitForEvent('download');await forge.getByRole('button',{name:'Download valid JSON'}).click();
+      assert.deepEqual(JSON.parse(fs.readFileSync(await (await forgePending).path(),'utf8')),payload);
+      await forge.getByRole('button',{name:'Restore sample'}).click();assert.equal(await forge.locator('.rule[data-state=pass]').count(),4);
+      assert.equal(await forge.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(forgeErrors,[]);await forge.close();
+      console.log('Schema Forge real contract rules and JSON download passed',size);
     }
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-    assert.equal(await gallery.locator('.card').count(),7);
+    assert.equal(await gallery.locator('.card').count(),8);
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
-    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),7);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),8);
     assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
