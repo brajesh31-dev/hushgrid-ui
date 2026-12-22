@@ -11,6 +11,7 @@ Original midnight anime data-system components, independent and interactive. Hus
 | Data Mask | [Demo](data-mask/index.html) | [Docs](data-mask/README.md) |
 | Replay Buffer | [Demo](replay-buffer/index.html) | [Docs](replay-buffer/README.md) |
 | Checksum Lens | [Demo](checksum-lens/index.html) | [Docs](checksum-lens/README.md) |
+| Permission Lattice | [Demo](permission-lattice/index.html) | [Docs](permission-lattice/README.md) |
 
 ## Local use
 
