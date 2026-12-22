@@ -10,6 +10,7 @@ Original midnight anime data-system components, independent and interactive. Hus
 | Memory Vault | [Demo](memory-vault/index.html) | [Docs](memory-vault/README.md) |
 | Data Mask | [Demo](data-mask/index.html) | [Docs](data-mask/README.md) |
 | Replay Buffer | [Demo](replay-buffer/index.html) | [Docs](replay-buffer/README.md) |
+| Checksum Lens | [Demo](checksum-lens/index.html) | [Docs](checksum-lens/README.md) |
 
 ## Local use
 
