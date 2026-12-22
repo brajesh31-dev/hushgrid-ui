@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+export npm_config_cache="$TMP/npm-cache"
 for TARGET in . $(node -e 'const fs=require("node:fs");for(const f of require("./package.json").files)if(fs.existsSync(f+"/package.json"))console.log(f)'); do
   MANIFEST="$ROOT/$TARGET/package.json"
   NAME="$(node -p "require(process.argv[1]).name" "$MANIFEST")"
