@@ -67,6 +67,36 @@ const server=http.createServer((req,res)=>{
       assert.equal(await vault.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.deepEqual(vaultErrors,[]);await vault.close();
       console.log('Memory Vault browser behavior passed',size);
+      const mask=await browser.newPage({viewport:{width:size,height:900},acceptDownloads:true,reducedMotion:size===320?'reduce':'no-preference'});
+      const maskErrors=[];mask.on('pageerror',e=>maskErrors.push(e.message));mask.on('response',r=>{if(r.status()>=400)maskErrors.push(r.status()+': '+r.url())});
+      await mask.goto('http://127.0.0.1:'+server.address().port+'/data-mask/index.html');
+      assert.equal(await mask.locator('.mask').count(),2);
+      assert.equal(await mask.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      assert.ok(!(await mask.locator('#preview').textContent()).includes('operator@example.test'));
+      await mask.getByLabel('Email addresses').uncheck();
+      assert.ok((await mask.locator('#preview').textContent()).includes('operator@example.test'));
+      await mask.getByLabel('Email addresses').check();
+      await mask.getByLabel('Original text').fill('Contact: sample@example.test ID-AB23 a.b a.b');
+      await mask.getByLabel('Exact custom phrase').fill('a.b');await mask.getByLabel('Custom phrase',{exact:true}).check();
+      assert.equal(await mask.locator('.mask').count(),4);
+      await mask.getByLabel('Exact custom phrase').fill('example.test');
+      assert.equal(await mask.locator('.mask').count(),2);
+      const expected=await mask.locator('#preview').textContent();
+      const pending=mask.waitForEvent('download');await mask.getByRole('button',{name:'Download redacted text'}).click();
+      const download=await pending;assert.equal(fs.readFileSync(await download.path(),'utf8'),expected);
+      assert.ok(!expected.includes('sample@example.test'));assert.ok(!expected.includes('ID-AB23'));
+      await mask.getByRole('button',{name:'Restore sample'}).click();assert.equal(await mask.locator('.mask').count(),2);
+      assert.equal(await mask.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(maskErrors,[]);
+      await mask.close();
+      console.log('Data Mask browser behavior and exported bytes passed',size);
     }
+      const gallery=await browser.newPage({viewport:{width:390,height:900}});
+    await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+    assert.equal(await gallery.locator('.card').count(),3);
+    await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
+    await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),3);
+    assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
