@@ -124,13 +124,32 @@ const server=http.createServer((req,res)=>{
       await lens.getByRole('button',{name:'Restore example'}).click();await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='match');
       assert.equal(await lens.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(lensErrors,[]);await lens.close();
       console.log('Checksum Lens verified real text and file SHA-256',size);
+      const policy=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      const policyErrors=[];policy.on('pageerror',e=>policyErrors.push(e.message));policy.on('response',r=>{if(r.status()>=400)policyErrors.push(r.status()+': '+r.url())});
+      await policy.goto('http://127.0.0.1:'+server.address().port+'/permission-lattice/index.html');
+      assert.equal(await policy.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      assert.equal(await policy.locator('#effective-count').textContent(),'1 of 5 capabilities allowed.');
+      await policy.getByRole('checkbox',{name:'Operator 3 grants'}).check();
+      assert.equal(await policy.locator('#effective-count').textContent(),'3 of 5 capabilities allowed.');
+      await policy.getByRole('combobox',{name:'Dispatch jobs override'}).selectOption('deny');
+      assert.equal(await policy.locator('[data-capability=dispatch] .decision').getAttribute('data-allowed'),'false');
+      assert.equal(await policy.locator('#effective-count').textContent(),'2 of 5 capabilities allowed.');
+      await policy.getByRole('combobox',{name:'Export logs override'}).selectOption('allow');
+      assert.equal(await policy.locator('[data-capability=export] .decision').getAttribute('data-allowed'),'true');
+      await policy.getByRole('button',{name:'Clear overrides'}).click();
+      assert.equal(await policy.locator('[data-capability=dispatch] .decision').getAttribute('data-allowed'),'true');
+      assert.equal(await policy.locator('[data-capability=export] .decision').getAttribute('data-allowed'),'false');
+      await policy.getByRole('checkbox',{name:'Auditor 3 grants'}).check();assert.equal(await policy.locator('#effective-count').textContent(),'5 of 5 capabilities allowed.');
+      await policy.getByRole('button',{name:'Restore example'}).click();assert.equal(await policy.locator('#effective-count').textContent(),'1 of 5 capabilities allowed.');
+      assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(policyErrors,[]);await policy.close();
+      console.log('Permission Lattice inheritance and explicit overrides passed',size);
     }
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-    assert.equal(await gallery.locator('.card').count(),5);
+    assert.equal(await gallery.locator('.card').count(),6);
     await gallery.locator('#search').fill('capacity');assert.equal(await gallery.locator('.card:visible').count(),1);assert.equal(await gallery.locator('.card:visible').getAttribute('data-slug'),'memory-vault');
     await gallery.locator('#search').fill('not a match');assert.equal(await gallery.locator('.card:visible').count(),0);
-    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),5);
+    await gallery.locator('#search').fill('');assert.equal(await gallery.locator('.card:visible').count(),6);
     assert.equal(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await gallery.close();console.log('Interactive gallery search passed');
   }finally{await browser.close();server.close()}
