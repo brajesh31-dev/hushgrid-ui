@@ -1,6 +1,6 @@
 # Hushgrid UI
 
-Original midnight anime data-system components, independent and interactive. Hushgrid starts with real client-side models for routing, capacity allocation, and local text redaction. Each component includes dedicated original WebP artwork, HTML, CSS, JavaScript, usage guide, and standalone package metadata.
+Original midnight anime data-system components, independent and interactive. Hushgrid contains eight independently functioning controls for local data routing, capacity allocation, redaction, event replay, integrity verification, policy preview, job dispatch, and payload validation. Each component includes dedicated original WebP artwork, HTML, CSS, JavaScript, usage guide, and standalone package metadata.
 
 [Interactive gallery](https://brajesh31-dev.github.io/hushgrid-ui/) · [Design principles](DESIGN.md)
 
@@ -13,6 +13,7 @@ Original midnight anime data-system components, independent and interactive. Hus
 | Checksum Lens | [Demo](checksum-lens/index.html) | [Docs](checksum-lens/README.md) |
 | Permission Lattice | [Demo](permission-lattice/index.html) | [Docs](permission-lattice/README.md) |
 | Dispatch Queue | [Demo](dispatch-queue/index.html) | [Docs](dispatch-queue/README.md) |
+| Schema Forge | [Demo](schema-forge/index.html) | [Docs](schema-forge/README.md) |
 
 ## Local use
 
