@@ -6,7 +6,8 @@
     {slug:'data-mask',title:'Data Mask',category:'Privacy preview',description:'Redact selected text patterns, inspect the local preview and export redacted text.'},
     {slug:'replay-buffer',title:'Replay Buffer',category:'Event history',description:'Scrub and reconstruct recorded queue and relay state, then play or step through changes.'},
     {slug:'checksum-lens',title:'Checksum Lens',category:'Integrity',description:'Calculate a real SHA-256 digest and compare it with a reference, all locally.'},
-    {slug:'permission-lattice',title:'Permission Lattice',category:'Policy preview',description:'Activate role grants, override individual capabilities and inspect effective decisions.'}
+    {slug:'permission-lattice',title:'Permission Lattice',category:'Policy preview',description:'Activate role grants, override individual capabilities and inspect effective decisions.'},
+    {slug:'dispatch-queue',title:'Dispatch Queue',category:'Job management',description:'Reorder waiting jobs, process one at a time, pause, cancel or requeue.'}
   ];
   const $=id=>document.getElementById(id);
   const cards=[];
