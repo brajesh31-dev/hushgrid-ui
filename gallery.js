@@ -19,6 +19,11 @@
     const detail=document.createElement('p');detail.textContent=item.description;description.append(tag,title,detail);
     const open=document.createElement('a');open.className='open';open.href=item.slug+'/index.html';open.textContent='Open standalone ↗';head.append(description,open);
     const frame=document.createElement('iframe');frame.src=open.href;frame.title=item.title+' interactive demo';frame.loading='lazy';
+    frame.addEventListener('load',()=>{
+      const doc=frame.contentDocument,main=doc?.querySelector('main');if(!main)return;
+      const fit=()=>{if(!frame.clientWidth)return;const style=doc.defaultView.getComputedStyle(doc.body);const height=Math.ceil(main.getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+2);if(height>0&&Number.isFinite(height))frame.style.height=height+'px';};
+      fit();new ResizeObserver(fit).observe(main);
+    });
     const install=document.createElement('div');install.className='install';
     const command=document.createElement('code');command.textContent='npm install @brajesh31-dev/hushgrid-'+item.slug;
     const copy=document.createElement('button');copy.type='button';copy.textContent='Copy planned install';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(command.textContent);copy.textContent='Copied'}catch{copy.textContent='Select command to copy'}});
