@@ -10,3 +10,7 @@ label:not(.sound){display:grid;gap:6px;font-size:.78rem;font-weight:700;color:#b
 .hint,.footer{padding:0 clamp(14px,4vw,32px);color:#a6b9d2;font-size:.8rem}.footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:24px}.footer>button{font-size:.82rem}.sound{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}.sound input{width:17px;height:17px;accent-color:#75fff0}#count{margin-left:auto;font:700 .72rem ui-monospace,monospace}
 @media(max-width:500px){.map{aspect-ratio:600/400}.readout{grid-template-columns:1fr}.node{min-width:44px;padding:2px 3px}.node-name{font-size:10px}.controls{grid-template-columns:1fr 44px 1fr}.eyebrow{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#routes .pulse{animation:none;stroke-dasharray:none}*,*::before,*::after{transition:none!important}}
+
+/* Anchor the actual relay dot precisely to its graph coordinates. */
+.node{width:48px;height:48px;display:grid;place-items:center;padding:0}
+.node-name{position:absolute;top:40px;left:50%;transform:translateX(-50%)}
