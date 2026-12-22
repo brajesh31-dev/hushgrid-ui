@@ -93,7 +93,6 @@ const server=http.createServer((req,res)=>{
       const replayErrors=[];replay.on('pageerror',e=>replayErrors.push(e.message));replay.on('response',r=>{if(r.status()>=400)replayErrors.push(r.status()+': '+r.url())});
       await replay.goto('http://127.0.0.1:'+server.address().port+'/replay-buffer/index.html');
       assert.equal(await replay.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
-      await replay.getByRole('button',{name:'10 Four packets arrived'}).count();
       await replay.locator('.event').nth(3).click();
       assert.equal(await replay.locator('#clock').textContent(),'00:10');assert.equal(await replay.locator('#queued').textContent(),'6');assert.equal(await replay.locator('#processed').textContent(),'1');assert.equal(await replay.locator('#relay').textContent(),'Offline');
       await replay.locator('#position').focus();await replay.keyboard.press('Home');assert.equal(await replay.locator('#queued').textContent(),'0');assert.equal(await replay.locator('#relay').textContent(),'Online');
