@@ -9,6 +9,7 @@ Original midnight anime data-system components, independent and interactive. Hus
 | Packet Route | [Demo](packet-route/index.html) | [Docs](packet-route/README.md) |
 | Memory Vault | [Demo](memory-vault/index.html) | [Docs](memory-vault/README.md) |
 | Data Mask | [Demo](data-mask/index.html) | [Docs](data-mask/README.md) |
+| Replay Buffer | [Demo](replay-buffer/index.html) | [Docs](replay-buffer/README.md) |
 
 ## Local use
 
