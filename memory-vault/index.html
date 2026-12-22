@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Vault • Hushgrid UI</title><link rel="stylesheet" href="memory-vault.css"></head>
+<body><main id="memory-vault"><header><p class="eyebrow">HUSHGRID / 02 <span>CAPACITY CONTROL</span></p><h1>Memory vault</h1><p>Allocate a fixed bank of 20 memory units across three services. Release units to make room for another service.</p></header>
+<section class="bank" aria-label="Memory vault status"><img src="assets/archive-bank.webp" alt=""><div class="vault-label">VAULT 04 <span id="available">12 UNITS FREE</span></div><div class="cells" id="cells" aria-hidden="true"></div><div class="legend"><span class="capture">C · Capture</span><span class="analysis">A · Analysis</span><span class="cache">K · Cache</span><span>· Free</span></div></section>
+<div id="controls"></div>
+<div class="status"><p id="summary" role="status"></p><button type="button" id="reset">Restore defaults</button></div>
+</main><script src="memory-vault.js" defer></script></body></html>
