@@ -1,0 +1,23 @@
+# Hushgrid UI
+
+Original midnight anime data-system components, independent and interactive. Hushgrid starts with real client-side models for routing, capacity allocation, and local text redaction. Each component includes dedicated original WebP artwork, HTML, CSS, JavaScript, usage guide, and standalone package metadata.
+
+[Interactive gallery](https://brajesh31-dev.github.io/hushgrid-ui/) · [Design principles](DESIGN.md)
+
+| Control | Standalone demo | Directory |
+| --- | --- | --- |
+| Packet Route | [Demo](packet-route/index.html) | [Docs](packet-route/README.md) |
+| Memory Vault | [Demo](memory-vault/index.html) | [Docs](memory-vault/README.md) |
+| Data Mask | [Demo](data-mask/index.html) | [Docs](data-mask/README.md) |
+
+## Local use
+
+Serve the repository using `python -m http.server 8000` and open localhost:8000. Each control is dependency-free and runs independently. Build a package with `npm pack ./packet-route` (or another component directory) and install the resulting .tgz locally. Build the umbrella with `npm pack .`.
+
+Planned umbrella registry command: `npm install @brajesh31-dev/hushgrid-ui`. **No packages have been staged or published to npm.** Individual README files document their intended package names.
+
+## Verification
+
+Run the browser and package checks using the pinned Playwright version in the workflow and `node tools/verify.cjs`, then `bash tools/verify-pack.sh`. GitHub Actions verifies before publishing Pages.
+
+MIT license. Original generated art; no affiliation with any anime franchise.
