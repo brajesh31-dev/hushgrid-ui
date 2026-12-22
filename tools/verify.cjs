@@ -45,6 +45,28 @@ const server=http.createServer((req,res)=>{
       assert.deepEqual(errors,[]);
       await page.close();
       console.log('Packet Route browser behavior passed',size);
+      const vault=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      const vaultErrors=[];vault.on('pageerror',e=>vaultErrors.push(e.message));vault.on('response',r=>{if(r.status()>=400)vaultErrors.push(r.status()+': '+r.url())});
+      await vault.goto('http://127.0.0.1:'+server.address().port+'/memory-vault/index.html');
+      assert.equal(await vault.locator('#summary').textContent(),'8 / 20 allocated. 12 remaining.');
+      assert.equal(await vault.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
+      assert.equal(await vault.locator('.cell[data-kind=free]').count(),12);
+      await vault.locator('#allocate-capture').focus();await vault.keyboard.press('End');
+      assert.equal(await vault.locator('#summary').textContent(),'20 / 20 allocated. 0 remaining.');
+      assert.equal(await vault.locator('#allocate-analysis').getAttribute('max'),'3');
+      await vault.locator('#allocate-analysis').focus();await vault.keyboard.press('ArrowRight');
+      assert.equal(await vault.locator('#allocate-analysis').inputValue(),'3');
+      await vault.getByRole('button',{name:'Release Capture units'}).click();
+      assert.equal(await vault.locator('#allocate-analysis').getAttribute('max'),'18');
+      assert.equal(await vault.locator('.cell[data-kind=free]').count(),15);
+      await vault.locator('#allocate-analysis').focus();await vault.keyboard.press('End');
+      assert.equal(await vault.locator('#summary').textContent(),'20 / 20 allocated. 0 remaining.');
+      await vault.getByRole('button',{name:'Restore defaults'}).click();
+      assert.equal(await vault.locator('#summary').textContent(),'8 / 20 allocated. 12 remaining.');
+      assert.equal(await vault.locator('.cell[data-kind=cache]').count(),2);
+      assert.equal(await vault.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      assert.deepEqual(vaultErrors,[]);await vault.close();
+      console.log('Memory Vault browser behavior passed',size);
     }
   }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
