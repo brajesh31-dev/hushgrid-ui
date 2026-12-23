@@ -1,6 +1,6 @@
 # Hushgrid UI
 
-Original midnight anime data-system components, independent and interactive. Hushgrid contains eight independently functioning controls for local data routing, capacity allocation, redaction, event replay, integrity verification, policy preview, job dispatch, and payload validation. Each component includes dedicated original WebP artwork, HTML, CSS, JavaScript, usage guide, and standalone package metadata.
+**Night Couriers** is an original printed-manga UI anthology with eight independently functioning controls for routing, capacity, redaction, replay, integrity, policy preview, job dispatch and validation. Illustrated characters speak and react to genuine state changes; folding relay gates, cartridges, ink strips, rotating film, seals, keycards, envelopes and proof stamps are functional control mechanisms. Each chapter includes dedicated original WebP artwork, HTML, CSS, JavaScript, usage guide and standalone package metadata.
 
 [Interactive gallery](https://brajesh31-dev.github.io/hushgrid-ui/) · [Design principles](DESIGN.md)
 
