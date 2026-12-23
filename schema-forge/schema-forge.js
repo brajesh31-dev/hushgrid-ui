@@ -36,6 +36,7 @@
     valid=object&&count===rules.length;if(valid)data=parsed;
     $('passed').textContent=count+' / 4 PASSED';
     $('result').textContent=valid?'Accepted — all contract rules passed.':object?'Rejected — resolve failing rules.':'Not accepted — provide a valid JSON object.';
+    $('story-line').textContent=valid?'“Every mark is right.”':object?'“'+count+' of 4 marks accepted.”':'“The manuscript is not ready.”';
     root.dataset.valid=String(valid);$('format').disabled=!syntax;$('download').disabled=!valid;
     root.dispatchEvent(new CustomEvent('hushgrid-validation-change',{bubbles:true,detail:{valid,syntax,checks}}));
   }
