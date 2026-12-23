@@ -1,6 +1,8 @@
 # Memory Vault
 
-A tactile 20-unit capacity allocator for a fictional cyberpunk archive. Three independently controlled services share exactly 20 units. Each slider is bounded by the capacity remaining after the other allocations; raising it cannot silently steal units. As a service frees its units, the others' limits expand. Every cell represents exactly one allocated or free unit. Letter codes distinguish services in addition to color.
+Cartridge Press depicts an original manga engineer and uses physical illustrated cartridge slots that insert, release and count actual allocations. The speech panel reflects exact remaining capacity.
+
+A tactile 20-unit capacity allocator for a fictional courier workshop. Three independently controlled services share exactly 20 units. Each slider is bounded by the capacity remaining after the other allocations; raising it cannot silently steal units. As a service frees its units, the others' limits expand. Every cell represents exactly one allocated or free unit. Letter codes distinguish services in addition to color.
 
 ## Install (reserved package name, not yet on npm)
 
@@ -12,4 +14,4 @@ Use Tab and arrow keys to allocate; Home/End choose the current slider limits. R
 
 Listen for bubbling `hushgrid-allocation-change`. Its detail has capacity, used, free, and a copy of the allocation object. The component models a budget; it does not modify device memory.
 
-Artwork: original generated server archive, unrelated to any existing anime franchise.
+Artwork: original generated manga cartridge engineer and functional inked rack.
