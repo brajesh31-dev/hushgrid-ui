@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Packet Route • Hushgrid UI</title><link rel="stylesheet" href="packet-route.css"></head>
-<body><main class="console" id="packet-route">
-<header><p class="eyebrow">HUSHGRID / 01 <span>LOCAL SIMULATION</span></p><h1>Packet route</h1><p>Choose endpoints. Take relays offline to see traffic find a different path.</p></header>
-<div class="controls"><label>Origin<select id="origin"></select></label><button id="reverse" type="button" aria-label="Reverse origin and destination">⇄</button><label>Destination<select id="destination"></select></label></div>
-<div class="map" aria-label="Illustrated relay map">
-<img src="assets/relay-city.webp" alt="" decoding="async">
-<svg id="routes" viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true"></svg>
-<div id="nodes" class="nodes"></div>
-</div>
-<div class="readout" aria-live="polite"><div><span>ROUTE</span><strong id="route"></strong></div><div><span>MODEL LATENCY</span><strong id="latency"></strong></div></div>
-<p id="hint" class="hint">Toggle a relay using the map buttons. Blocked endpoints report no route.</p>
-<div class="footer"><button id="restore" type="button">Restore all relays</button><label class="sound"><input type="checkbox" id="sound"> Preview cue</label><span id="count">6 / 6 online</span></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Courier Cut · Hushgrid</title><link rel="stylesheet" href="packet-route.css"></head>
+<body><main class="sheet" id="packet-route">
+<div class="mast"><span>HUSHGRID / NIGHT COURIER</span><span>ISSUE 01 · INTERACTIVE MANGA</span></div>
+<header class="intro"><div><p class="eyebrow">COURIER CUT / WEIGHTED ROUTE</p><h1>Find another<br><i>way through.</i></h1></div><p>Six relays. One dispatch. Choose the endpoints, strike a relay out of the map, and watch the courier find another way.</p></header>
+<div class="spread">
+<figure class="story" data-scene="normal"><div class="story-art"><img id="courier" src="assets/courier-run.webp" alt="An inked manga courier carrying a sealed dispatch." width="700" height="1050"><span class="panel-no">01 / 03</span><span class="impact" aria-hidden="true">GO!</span><span class="speech" id="story-line">“The route is clear.”</span></div><figcaption><span id="scene-name">FRAME 01 · THE RUN</span><span>HUSHGRID ORIGINAL</span></figcaption></figure>
+<section class="route-sheet" aria-labelledby="map-title"><div class="folio"><span>FIELD REPORT / 01</span><span id="count">6 / 6 online</span></div><h2 id="map-title">Relay map<span>.</span></h2><div class="controls"><label>From<select id="origin"></select></label><button id="reverse" type="button" aria-label="Reverse origin and destination">⇄</button><label>To<select id="destination"></select></label></div>
+<div class="map" aria-label="Interactive fictional relay map"><div class="map-grid" aria-hidden="true"></div><svg id="routes" viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes" class="nodes"></div><span class="map-caption" aria-hidden="true">INK ROUTE · 06 RELAYS</span></div>
+<p id="hint" class="hint">Tap or press Space on a relay to strike it out. Press again to restore it. The highlighted ink path is the real calculated route.</p>
+<div class="readout" aria-live="polite"><div><span>ACTIVE ROUTE</span><strong id="route"></strong></div><div class="latency"><span>MODEL LATENCY</span><strong id="latency"></strong></div></div>
+<div class="footer"><button id="restore" type="button">Restore all relays</button><label class="sound"><input type="checkbox" id="sound"> Sound on</label></div></section></div>
+<footer class="mast final"><span>FICTIONAL LOCAL MODEL · ORIGINAL ART</span><span>KEYBOARD / TOUCH / REDUCED MOTION</span></footer>
 </main><script src="packet-route.js" defer></script></body></html>
