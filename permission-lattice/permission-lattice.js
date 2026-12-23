@@ -38,6 +38,7 @@
     }
     for(const [role,input] of Object.entries(checks)){input.checked=active.has(role);input.parentElement.classList.toggle('active',input.checked)}
     $('role-count').textContent=active.size+' ACTIVE';$('effective-count').textContent=allowed+' of '+Object.keys(caps).length+' capabilities allowed.';
+    $('story-line').textContent=allowed===0?'“No gate may open.”':allowed===5?'“Every gate is open!”':'“'+allowed+' of 5 gates are open.”';
     root.dispatchEvent(new CustomEvent('hushgrid-policy-change',{bubbles:true,detail:{roles:[...active],overrides:{...overrides},decisions}}));
   }
   function clear(){for(const key of Object.keys(overrides))overrides[key]='inherit';}
