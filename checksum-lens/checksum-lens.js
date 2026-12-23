@@ -6,7 +6,11 @@
   const maxBytes=8*1024*1024;
   let revision=0,digest='',length=0,running=false;
   const mode=()=>root.querySelector('input[name=mode]:checked').value;
-  function status(text,state){$('match').textContent=text;root.dataset.state=state;}
+  function status(text,state){$('match').textContent=text;root.dataset.state=state;
+    const stamps={match:'MATCH',mismatch:'DIFFER',working:'CHECK',error:'REVIEW',ready:'READY',idle:'WAIT'};
+    const lines={match:'“These seals agree.”',mismatch:'“Something does not match.”',working:'“Checking the seal…”',error:'“Give me a valid reference.”',ready:'“One seal is ready.”',idle:'“Let me check the seal.”'};
+    $('seal-stamp').textContent=stamps[state]||'WAIT';$('story-line').textContent=lines[state]||lines.idle;
+  }
   function compare(){
     const expected=$('expected').value.trim().toLowerCase();
     $('reference').value=expected||'No reference';
