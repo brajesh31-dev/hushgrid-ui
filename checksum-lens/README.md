@@ -1,6 +1,8 @@
 # Checksum Lens
 
-A real SHA-256 calculation and digest-comparison tool, staged as a cyberpunk two-bay optical verifier. Enter text or select a local file (up to 8 MiB), calculate the digest, and compare with an optional 64-character hexadecimal reference. Changing input clears the previous calculation and prevents stale asynchronous results from replacing the new state. Uppercase references compare correctly.
+Seal Proof pairs an original manga technician with two printed hash slips. The actual checksum comparison stamps MATCH or DIFFER, and the character speech panel follows the result.
+
+A real SHA-256 calculation and digest-comparison tool, staged as two paper proof slips and a comparison seal. Enter text or select a local file (up to 8 MiB), calculate the digest, and compare with an optional 64-character hexadecimal reference. Changing input clears the previous calculation and prevents stale asynchronous results from replacing the new state. Uppercase references compare correctly.
 
 ## Install (reserved name; not on npm)
 
@@ -12,4 +14,4 @@ Native keyboard-editable controls and status announcements expose calculation an
 
 Bubbling event `hushgrid-checksum-change` includes digest, byte count and comparison (boolean or null).
 
-Artwork: original generated futuristic verification bays.
+Artwork: original generated manga seal technician.
