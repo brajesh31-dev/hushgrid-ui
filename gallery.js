@@ -1,21 +1,21 @@
 (() => {
   'use strict';
   const controls=[
-    {slug:'packet-route',title:'Packet Route',category:'Routing',description:'Recompute a weighted path as relays go offline; reverse endpoints and restore the route.'},
-    {slug:'memory-vault',title:'Memory Vault',category:'Capacity',description:'Allocate a fixed 20-unit bank without exceeding capacity or stealing existing allocations.'},
-    {slug:'data-mask',title:'Data Mask',category:'Privacy preview',description:'Redact selected text patterns, inspect the local preview and export redacted text.'},
-    {slug:'replay-buffer',title:'Replay Buffer',category:'Event history',description:'Scrub and reconstruct recorded queue and relay state, then play or step through changes.'},
-    {slug:'checksum-lens',title:'Checksum Lens',category:'Integrity',description:'Calculate a real SHA-256 digest and compare it with a reference, all locally.'},
-    {slug:'permission-lattice',title:'Permission Lattice',category:'Policy preview',description:'Activate role grants, override individual capabilities and inspect effective decisions.'},
-    {slug:'dispatch-queue',title:'Dispatch Queue',category:'Job management',description:'Reorder waiting jobs, process one at a time, pause, cancel or requeue.'},
-    {slug:'schema-forge',title:'Schema Forge',category:'Validation',description:'Edit a JSON payload, validate four rules, format and download the accepted payload.'}
+    {slug:'packet-route',title:'Packet Route',chapter:'Courier Cut · Packet Route',category:'Routing',description:'Three courier manga frames follow the computed route, detour and no-route states.'},
+    {slug:'memory-vault',title:'Memory Vault',chapter:'Cartridge Press · Memory Vault',category:'Capacity',description:'Insert and release twenty illustrated cartridge slots without overspending shared capacity.'},
+    {slug:'data-mask',title:'Data Mask',chapter:'Ink Veil · Data Mask',category:'Privacy preview',description:'Cover selected text with literal ink strips and export the redacted proof.'},
+    {slug:'replay-buffer',title:'Replay Buffer',chapter:'Rewind Folio · Replay Buffer',category:'Event history',description:'Turn the physical film reel and reconstruct the actual recorded events.'},
+    {slug:'checksum-lens',title:'Checksum Lens',chapter:'Seal Proof · Checksum Lens',category:'Integrity',description:'Compare actual SHA-256 digests; the real result stamps the seal.'},
+    {slug:'permission-lattice',title:'Permission Lattice',chapter:'Keycard Gate · Permission Lattice',category:'Policy preview',description:'Slide role keys into the gate and inspect real permission stamps.'},
+    {slug:'dispatch-queue',title:'Dispatch Queue',chapter:'Dispatch Chute · Dispatch Queue',category:'Job management',description:'Arrange dispatch tickets and move an envelope through its actual worker progress.'},
+    {slug:'schema-forge',title:'Schema Forge',chapter:'Contract Stamp · Schema Forge',category:'Validation',description:'Edit JSON and inspect four contract-bound illustrated proof stamps.'}
   ];
   const $=id=>document.getElementById(id);
   const cards=[];
   for(const item of controls){
     const card=document.createElement('article');card.className='card';card.dataset.slug=item.slug;
     const head=document.createElement('header'),description=document.createElement('div'),tag=document.createElement('span');tag.className='category';tag.textContent=item.category;
-    const title=document.createElement('h3');title.textContent=item.title;
+    const title=document.createElement('h3');title.textContent=item.chapter;
     const detail=document.createElement('p');detail.textContent=item.description;description.append(tag,title,detail);
     const open=document.createElement('a');open.className='open';open.href=item.slug+'/index.html';open.textContent='Open standalone ↗';head.append(description,open);
     const frame=document.createElement('iframe');frame.src=open.href;frame.title=item.title+' interactive demo';frame.loading='lazy';
