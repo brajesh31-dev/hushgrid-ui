@@ -1,6 +1,6 @@
 # Packet Route
 
-An original Hushgrid control: a cyberpunk anime relay city behind a real weighted graph. Choose origin and destination, toggle offline nodes, reverse the endpoints, or bring all relays back online. The highlighted line and animated packets follow the computed cheapest path; if the graph is disconnected, the animation stops and status explicitly reports no available route.
+Courier Cut reimagines the weighted routing control as an interactive manga spread. Choose endpoints and open or shut the illustrated relay-gate buttons. The ink route follows the actual cheapest path. The original courier appears in three distinct action panels: running on a clear route, turning sharply on a real detour, or bracing at a closed gate when no route remains. Restore or reverse to change the actual route and corresponding manga panel.
 
 ## Install (planned registry name; not published)
 
@@ -12,4 +12,4 @@ Keyboard: Tab to the endpoints, reverse button and individual relay buttons; Spa
 
 Events: listen for bubbling `hushgrid-route-change` on the root. Its detail includes origin, destination, blocked node IDs, computed path IDs and latency (null for no route). The graph is a fictional model; it does not scan, probe, or represent an actual network.
 
-Artwork: original generated environmental illustration, not borrowed from an anime franchise.
+Artwork: three original generated, consistent human character manga action illustrations, with ink crosshatching, screentone paper, ochre and indigo spot colors. The relay gates and map geometry are actual interactive HTML/CSS/SVG controls. The underlying graph and text readouts remain accessible with reduced motion enabled. No existing anime character or soundtrack is copied.
