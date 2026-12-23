@@ -1,6 +1,8 @@
 # Data Mask
 
-A local text-redaction preview styled as an optical scanner. Select email, ID token, and an optional exact case-sensitive custom phrase. Overlapping patterns become one redaction region; the displayed replacement and downloaded UTF-8 text both contain only the redacted version. The original remains editable locally, allowing reversibility. Uncheck a pattern to restore its text in the preview.
+Ink Veil uses an original manga archivist with a physical ink roller. The manuscript proof contains actual redacted ink strips and the speech panel reports exact redaction regions.
+
+A local text-redaction preview styled as an inked manuscript proof. Select email, ID token, and an optional exact case-sensitive custom phrase. Overlapping patterns become one redaction region; the displayed replacement and downloaded UTF-8 text both contain only the redacted version. The original remains editable locally, allowing reversibility. Uncheck a pattern to restore its text in the preview.
 
 ## Install (reserved name; not yet on npm)
 
@@ -12,4 +14,4 @@ Keyboard: use Tab, Space and native editing commands. The preview is focusable a
 
 The bubbling `hushgrid-mask-change` event provides redacted text and count. The source text is never included in the event.
 
-Artwork: original generated optical inspection station.
+Artwork: original generated manga ink archivist.
