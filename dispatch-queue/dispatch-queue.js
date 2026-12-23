@@ -33,6 +33,7 @@
     $('current').textContent=current?.name||'No active job';
     $('worker-state').textContent=paused?'Paused':running?'Processing':'Idle';
     root.dataset.worker=paused?'paused':running?'running':'idle';
+    $('story-line').textContent=paused?'“Hold the letter!”':running?'“Dispatch in motion!”':queue.length?'“Which letter goes first?”':'“All done for now.”';
     paintProgress();refocus();
     root.dispatchEvent(new CustomEvent('hushgrid-queue-change',{bubbles:true,detail:{waiting:queue.map(j=>({...j})),current:current?{...current}:null,history:history.map(j=>({...j})),running,paused}}));
   }
