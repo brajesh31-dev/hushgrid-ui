@@ -1,7 +1,17 @@
-# Hushgrid UI — cyberpunk data systems
+# Hushgrid UI — Night Couriers / manga anthology
 
-Original midnight anime city infrastructure, not a transit map or a pirate radio station. Each control presents a real digital operation as a physical or optical mechanism: packets choose cables; a retention policy compresses a memory stack; a privacy mask covers data; a load balancer shifts capacity. Dark indigo, cyan active paths, violet alternate paths, amber interruption. Inked cel-art backdrops with crisp actual HTML labels, meaningful states, responsive layout, keyboard and reduced-motion support.
+A character-led printed manga anthology in indigo, ochre and warm cream. Each chapter presents a genuine local data task as a physical interaction: a courier's route and expression, cartridge insertion and release, ink redaction strips, film reels, comparison seals, sliding role keycards, travelling dispatch envelopes, and contract proof stamps. Every visual state is tied to actual computation or a genuine user action, not a decorative animation behind a generic dashboard. Original character art is separate from native controls; captions and status are accessible, layout responsive, interactions reversible and reduced-motion alternatives provided.
 
-Start with Packet Route: pick two endpoints, disable individual relay nodes, recompute the shortest available weighted path, reverse endpoints, restore all nodes. The graphic must follow the actual calculated path (including failures), not a decorative loop. The map is a fictional local model, not a network probe. Independent assets, HTML, JS, CSS, README and package manifest. Build each new component with its own dedicated art and interaction model before gallery integration.
+The Courier Cut prototype established the visual system: expressive original manga panels, bold editorial typography, tactile paper and real folding gate geometry. Each companion has an original character and independently designed physical mechanism. No existing anime artwork, character or soundtrack is copied.
 
-Collection target: ten unique anime/manga kits including Koma Press (complete). This kit starts with a flagship, then distinct companion controls rather than a reskin of the prior kits. No npm staging or publication.
+## Interaction
+- Courier Cut: computed weighted path drives three illustrated reaction frames, gate folding and ink route direction.
+- Cartridge Press: a fixed twenty-unit rack is physically allocated or released, with exact counts.
+- Ink Veil: ink strips replace actual selected text regions in the exported proof.
+- Rewind Folio: reel position and film frame follow the actual recorded event timeline.
+- Seal Proof: computed local SHA-256 results produce honest matching or mismatching stamps.
+- Keycard Gate: real role and override selection produce effective permission decisions.
+- Dispatch Chute: the envelope position corresponds to actual worker elapsed progress, including pauses.
+- Contract Stamp: four visible proof marks reflect actual contract validation.
+
+Independent HTML/CSS/JavaScript, original WebPs, README and package manifest per chapter. Browser and offline installation checks gate GitHub Pages. No npm staging or publishing.
