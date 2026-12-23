@@ -64,6 +64,7 @@ const server=http.createServer((req,res)=>{
       assert.equal(await vault.locator('.cell[data-kind=free]').count(),12);
       await vault.locator('#allocate-capture').focus();await vault.keyboard.press('End');
       assert.equal(await vault.locator('#summary').textContent(),'20 / 20 allocated. 0 remaining.');
+      assert.ok((await vault.locator('#story-line').textContent()).includes('Full rack'));
       assert.equal(await vault.locator('#allocate-analysis').getAttribute('max'),'3');
       await vault.locator('#allocate-analysis').focus();await vault.keyboard.press('ArrowRight');
       assert.equal(await vault.locator('#allocate-analysis').inputValue(),'3');
@@ -82,6 +83,7 @@ const server=http.createServer((req,res)=>{
       const maskErrors=[];mask.on('pageerror',e=>maskErrors.push(e.message));mask.on('response',r=>{if(r.status()>=400)maskErrors.push(r.status()+': '+r.url())});
       await mask.goto('http://127.0.0.1:'+server.address().port+'/data-mask/index.html');
       assert.equal(await mask.locator('.mask').count(),2);
+      assert.ok((await mask.locator('#story-line').textContent()).includes('2 regions covered'));
       assert.equal(await mask.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
       assert.ok(!(await mask.locator('#preview').textContent()).includes('operator@example.test'));
       await mask.getByLabel('Email addresses').uncheck();
@@ -105,7 +107,8 @@ const server=http.createServer((req,res)=>{
       await replay.goto('http://127.0.0.1:'+server.address().port+'/replay-buffer/index.html');
       assert.equal(await replay.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
       await replay.locator('.event').nth(3).click();
-      assert.equal(await replay.locator('#clock').textContent(),'00:10');assert.equal(await replay.locator('#queued').textContent(),'6');assert.equal(await replay.locator('#processed').textContent(),'1');assert.equal(await replay.locator('#relay').textContent(),'Offline');
+      assert.equal(await replay.locator('#clock').textContent(),'00:10');
+      assert.equal(await replay.locator('#reel').evaluate(el=>el.style.getPropertyValue('--reel-angle')),'320deg');assert.equal(await replay.locator('#queued').textContent(),'6');assert.equal(await replay.locator('#processed').textContent(),'1');assert.equal(await replay.locator('#relay').textContent(),'Offline');
       await replay.locator('#position').focus();await replay.keyboard.press('Home');assert.equal(await replay.locator('#queued').textContent(),'0');assert.equal(await replay.locator('#relay').textContent(),'Online');
       await replay.getByRole('button',{name:'+ Event'}).click();assert.equal(await replay.locator('#clock').textContent(),'00:02');
       await replay.locator('#speed').selectOption('4');await replay.getByRole('button',{name:'Play',exact:true}).click();
@@ -122,6 +125,7 @@ const server=http.createServer((req,res)=>{
       await lens.goto('http://127.0.0.1:'+server.address().port+'/checksum-lens/index.html');
       await lens.waitForFunction(()=>document.querySelector('#checksum-lens').dataset.state==='match');
       assert.equal(await lens.locator('#digest').textContent(),hello);
+      assert.equal(await lens.locator('#seal-stamp').textContent(),'MATCH');
       assert.equal(await lens.locator('img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
       await lens.getByLabel('Expected SHA-256 (optional)').fill('f'.repeat(64));assert.equal(await lens.locator('#checksum-lens').getAttribute('data-state'),'mismatch');
       await lens.getByLabel('Expected SHA-256 (optional)').fill(hello.toUpperCase());assert.equal(await lens.locator('#checksum-lens').getAttribute('data-state'),'match');
@@ -150,6 +154,7 @@ const server=http.createServer((req,res)=>{
       assert.equal(await policy.locator('[data-capability=dispatch] .decision').getAttribute('data-allowed'),'true');
       assert.equal(await policy.locator('[data-capability=export] .decision').getAttribute('data-allowed'),'false');
       await policy.getByRole('checkbox',{name:'Auditor 3 grants'}).check();assert.equal(await policy.locator('#effective-count').textContent(),'5 of 5 capabilities allowed.');
+      assert.ok((await policy.locator('#story-line').textContent()).includes('Every gate is open'));
       await policy.getByRole('button',{name:'Restore example'}).click();assert.equal(await policy.locator('#effective-count').textContent(),'1 of 5 capabilities allowed.');
       assert.equal(await policy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(policyErrors,[]);await policy.close();
       console.log('Permission Lattice inheritance and explicit overrides passed',size);
@@ -166,6 +171,7 @@ const server=http.createServer((req,res)=>{
       assert.equal(await dispatch.locator('#waiting').textContent(),'3 waiting');
       await dispatch.getByLabel('Add job').fill('Audit result');await dispatch.getByRole('button',{name:'Add',exact:true}).click();assert.equal(await dispatch.locator('#waiting').textContent(),'4 waiting');
       await dispatch.getByRole('button',{name:'Start queue'}).click();assert.equal(await dispatch.locator('#current').textContent(),'Verify manifest');
+      assert.ok((await dispatch.locator('#story-line').textContent()).includes('Dispatch in motion'));
       await dispatch.waitForFunction(()=>document.querySelector('#progress').value>=5);await dispatch.getByRole('button',{name:'Pause',exact:true}).click();
       const progress=await dispatch.locator('#progress').getAttribute('value');await dispatch.waitForTimeout(350);assert.equal(await dispatch.locator('#progress').getAttribute('value'),progress);
       await dispatch.getByRole('button',{name:'Resume',exact:true}).click();
@@ -186,6 +192,7 @@ const server=http.createServer((req,res)=>{
       await forge.getByLabel('JSON payload').fill(JSON.stringify({id:'',priority:7,enabled:'true',tags:['ok']}));assert.equal(await forge.locator('.rule[data-state=fail]').count(),3);
       const payload={id:'JOB-9',priority:5,enabled:false,tags:[],extra:42};
       await forge.getByLabel('JSON payload').fill(JSON.stringify(payload));assert.equal(await forge.locator('.lamp[data-state=pass]').count(),4);
+      assert.ok((await forge.locator('#story-line').textContent()).includes('Every mark is right'));
       await forge.getByRole('button',{name:'Format JSON'}).click();assert.equal(await forge.locator('#payload').inputValue(),JSON.stringify(payload,null,2));
       const forgePending=forge.waitForEvent('download');await forge.getByRole('button',{name:'Download valid JSON'}).click();
       assert.deepEqual(JSON.parse(fs.readFileSync(await (await forgePending).path(),'utf8')),payload);
@@ -196,6 +203,7 @@ const server=http.createServer((req,res)=>{
       const gallery=await browser.newPage({viewport:{width:390,height:900}});
     await gallery.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     assert.equal(await gallery.locator('.card').count(),8);
+    assert.equal(await gallery.locator('.cover img').evaluate(async i=>{await i.decode();return i.naturalWidth>0}),true);
     const routeFrame=gallery.frameLocator('iframe[title="Packet Route interactive demo"]');
     await routeFrame.getByRole('button',{name:'Braid relay offline'}).click();
     assert.equal(await routeFrame.locator('#route').textContent(),'Aster → Cinder → Echo → Flux');
