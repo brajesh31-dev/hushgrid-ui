@@ -37,6 +37,7 @@
     $('masked').textContent=ranges.length+' '+(ranges.length===1?'MATCH':'MATCHES');
     $('status').textContent=ranges.length+' redaction '+(ranges.length===1?'region':'regions')+'. Review before export.';
     root.dataset.masked=String(ranges.length>0);
+    $('story-line').textContent=ranges.length===0?'“No ink strips yet.”':ranges.length===1?'“One region covered.”':'“'+ranges.length+' regions covered.”';
     root.dispatchEvent(new CustomEvent('hushgrid-mask-change',{bubbles:true,detail:{redacted:exported,count:ranges.length}}));
   }
   $('download').addEventListener('click',()=>{
