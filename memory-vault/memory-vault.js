@@ -32,6 +32,7 @@
     }
     $('available').textContent=free+' UNITS FREE';$('summary').textContent=used()+' / '+capacity+' allocated. '+free+' remaining.';
     root.dataset.full=String(free===0);
+    $('story-line').textContent=free===0?'“Full rack! Release a cartridge.”':free===1?'“One slot left. Choose wisely!”':'“'+free+' slots still free!”';
     root.dispatchEvent(new CustomEvent('hushgrid-allocation-change',{bubbles:true,detail:{capacity,used:used(),free,allocation:{...values}}}));
   }
   $('reset').addEventListener('click',()=>{Object.assign(values,defaults);render()});
