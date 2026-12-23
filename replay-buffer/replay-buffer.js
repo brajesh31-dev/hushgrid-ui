@@ -27,6 +27,7 @@
   }
   function render(){
     const s=snapshot();
+    $('reel').style.setProperty('--reel-angle',(time * 32)+'deg');
     $('clock').value=format(time);$('position').value=String(time);$('position').setAttribute('aria-valuetext',format(time)+' of '+format(duration));
     $('queued').textContent=s.queued;$('processed').textContent=s.processed;$('relay').textContent=s.online?'Online':'Offline';root.dataset.online=String(s.online);
     $('queue-meter').style.width=(s.queued/8*100)+'%';
