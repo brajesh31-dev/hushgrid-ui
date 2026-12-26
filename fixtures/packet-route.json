@@ -1,0 +1,87 @@
+{
+  "slug": "packet-route",
+  "event": "hushgrid-route-change",
+  "targetId": "packet-route",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "origin": "A",
+    "destination": "F",
+    "blocked": [],
+    "path": [
+      "A",
+      "B",
+      "D",
+      "F"
+    ],
+    "latency": 41
+  },
+  "steps": [
+    {
+      "action": "press",
+      "selector": "button[data-node=\"B\"]",
+      "expect": {
+        "origin": "A",
+        "destination": "F",
+        "blocked": [
+          "B"
+        ],
+        "path": [
+          "A",
+          "C",
+          "E",
+          "F"
+        ],
+        "latency": 43
+      },
+      "value": "Space"
+    },
+    {
+      "action": "click",
+      "selector": "button[data-node=\"C\"]",
+      "expect": {
+        "origin": "A",
+        "destination": "F",
+        "blocked": [
+          "B",
+          "C"
+        ],
+        "path": [],
+        "latency": null
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#restore",
+      "expect": {
+        "origin": "A",
+        "destination": "F",
+        "blocked": [],
+        "path": [
+          "A",
+          "B",
+          "D",
+          "F"
+        ],
+        "latency": 41
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#reverse",
+      "expect": {
+        "origin": "F",
+        "destination": "A",
+        "blocked": [],
+        "path": [
+          "F",
+          "D",
+          "B",
+          "A"
+        ],
+        "latency": 41
+      }
+    }
+  ]
+}
