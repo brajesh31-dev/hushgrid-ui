@@ -1,0 +1,29 @@
+name: Documentation correction
+description: Correct an inaccurate source/API/availability statement.
+title: "[Docs]: "
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Existing document and exact source revision
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Missing or inaccurate guidance
+      description: Identify actual source, expected and observed.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Accurate replacement
+      description: Keep eight controls, preserve art and source, distinguish source/live/package and actual code-only scope.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification
+      description: Links/source paths, exact local evidence or hosted run, no sensitive details.
