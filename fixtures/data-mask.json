@@ -1,0 +1,39 @@
+{
+  "slug": "data-mask",
+  "event": "hushgrid-mask-change",
+  "targetId": "data-mask",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "redacted": "Sample dispatch\nContact: [REDACTED]\nReference: [REDACTED]\nAccess note: Night shift only.",
+    "count": 2
+  },
+  "steps": [
+    {
+      "action": "uncheck",
+      "selector": "input[value=email]",
+      "expect": {
+        "redacted": "Sample dispatch\nContact: operator@example.test\nReference: [REDACTED]\nAccess note: Night shift only.",
+        "count": 1
+      }
+    },
+    {
+      "action": "check",
+      "selector": "input[value=email]",
+      "expect": {
+        "redacted": "Sample dispatch\nContact: [REDACTED]\nReference: [REDACTED]\nAccess note: Night shift only.",
+        "count": 2
+      }
+    },
+    {
+      "action": "fill",
+      "selector": "#source",
+      "expect": {
+        "redacted": "Contact: [REDACTED] [REDACTED]",
+        "count": 2
+      },
+      "value": "Contact: sample@example.test ID-AB23"
+    }
+  ]
+}
