@@ -15,3 +15,7 @@ Seven chapters are candidates for code-only artifacts: Memory Vault, Data Mask, 
 5. Verify actual authorized release metadata and downloadable assets before claiming published. npm registry staging/submission remains deferred; package names in gallery/install docs are planned, not public availability.
 
 No implementation, release workflow, registry change, package manifest edit or asset upload is implied by this plan. See [testing](testing.md), [governance](governance.md) and [license](../LICENSE).
+
+## Verified preview outcome
+
+The approved seven-control code-only roster shipped as eight v0.1.0 public GitHub Packages and eight named prereleases, all from exact source `ca788e231eb003b45975344fa2ae2f0e5fec817c`. All nine publishing jobs and 24 attachment digests were verified; 16 npm-scope archives remain ready, not submitted. Packet Route remains source-gallery-only. See [distribution guide](DISTRIBUTION.md) and [durable inventory](STAGING-INVENTORY.md) for exact names, scope boundaries and future staging prerequisites.
