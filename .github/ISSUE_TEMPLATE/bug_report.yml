@@ -1,0 +1,43 @@
+name: Existing control or gallery defect
+description: Report a real reproducible issue in Hushgrid UI.
+title: "[Bug]: "
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Existing component and route
+      description: One of the eight current controls or gallery.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Source commit or Pages run
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual and expected behavior
+      description: Describe actual model state and visual feedback.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Fictional sample steps, browser, width, input method and motion preference.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Evidence
+      description: Non-sensitive console, screenshot or test output, with skipped checks identified.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: No private files, credentials, actual network target or public vulnerability disclosure.
+          required: true
