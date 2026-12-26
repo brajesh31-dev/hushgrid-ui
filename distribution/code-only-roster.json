@@ -1,0 +1,142 @@
+{
+  "version": "0.1.0",
+  "reviewedSourceCommit": "f7112f8f7d859da199e6bd71f5218d0033c504be",
+  "controls": [
+    {
+      "slug": "memory-vault",
+      "name": "Cartridge Press",
+      "description": "Cartridge Press depicts an original manga engineer and uses physical illustrated cartridge slots that insert, release and count actual allocations. The speech panel reflects exact remaining capacity.",
+      "files": [
+        {
+          "path": "memory-vault/memory-vault.js",
+          "sha256": "5624fd0981e4a7507c5d177ab64bc8839e0e0331fd48e30c829a85f8d5aabdc2"
+        },
+        {
+          "path": "memory-vault/memory-vault.css",
+          "sha256": "484fc9d28f6464abcf624dc55b41baa3ba84b7a34062f8b6a240ae8ec1f47686"
+        },
+        {
+          "path": "types/memory-vault.d.ts",
+          "sha256": "2430fcd6c738f74ff3cb1c336dd4a220f0ab3e05e1a07dfe7b8c7c6f0174f52e"
+        }
+      ]
+    },
+    {
+      "slug": "data-mask",
+      "name": "Ink Veil",
+      "description": "Ink Veil uses an original manga archivist with a physical ink roller. The manuscript proof contains actual redacted ink strips and the speech panel reports exact redaction regions.",
+      "files": [
+        {
+          "path": "data-mask/data-mask.js",
+          "sha256": "9abab98947339d37b4863282d5a76e1c530d343430da91189ca9a8389fed0ed3"
+        },
+        {
+          "path": "data-mask/data-mask.css",
+          "sha256": "a88eb5d3dc8f5182a986fb901324552307e7c77018189f6398ad1eb98ff68950"
+        },
+        {
+          "path": "types/data-mask.d.ts",
+          "sha256": "6bac0f42b87cce76f377c84e593aaab036740c8568bd4e1bf19e0e5977f13a6f"
+        }
+      ]
+    },
+    {
+      "slug": "replay-buffer",
+      "name": "Rewind Folio",
+      "description": "Rewind Folio uses an original manga reel keeper and physical data-film reel. Rotation follows the actual replay position, and the active film frame and speech bubble reflect reconstructed events.",
+      "files": [
+        {
+          "path": "replay-buffer/replay-buffer.js",
+          "sha256": "c3644f17df7a8f78dea311461bc08bf64496120dc43f377202d218b844716433"
+        },
+        {
+          "path": "replay-buffer/replay-buffer.css",
+          "sha256": "99a1515e4f01bb30f8aad75744e922255fbae9e99d424f78e80da46d9b48326b"
+        },
+        {
+          "path": "types/replay-buffer.d.ts",
+          "sha256": "6ecd00b56b9c47b2994b1682e1de9f82ba6a3f8758437785a783bbbffb205a03"
+        }
+      ]
+    },
+    {
+      "slug": "checksum-lens",
+      "name": "Seal Proof",
+      "description": "Seal Proof pairs an original manga technician with two printed hash slips. The actual checksum comparison stamps MATCH or DIFFER, and the character speech panel follows the result.",
+      "files": [
+        {
+          "path": "checksum-lens/checksum-lens.js",
+          "sha256": "3f089d0f60ac9a8c2ed70b4d63ad8c5d7f4e8492b0d2043a8be1f0054c1fbb47"
+        },
+        {
+          "path": "checksum-lens/checksum-lens.css",
+          "sha256": "2e84ad0f1effca3fbcf6cc04b23e0cc4aa5a56ee8386f9d96b4b40eb5eef4bc8"
+        },
+        {
+          "path": "types/checksum-lens.d.ts",
+          "sha256": "2e6c0bdde0ddfedc042624e5e3c5793c3f8dc2e716a43aba5a2f22fc7efda902"
+        }
+      ]
+    },
+    {
+      "slug": "permission-lattice",
+      "name": "Keycard Gate",
+      "description": "Keycard Gate uses an original manga gatekeeper, physical role cards that slide into the rack, and explicit allow/deny ink stamps tied to actual effective permissions.",
+      "files": [
+        {
+          "path": "permission-lattice/permission-lattice.js",
+          "sha256": "ce10a98f649d59cb99dad88fd687a480ec27fc8b2d6d19ba289ebf50a4ca1b13"
+        },
+        {
+          "path": "permission-lattice/permission-lattice.css",
+          "sha256": "cc0b64b327cbc665b21062d38ee944a8f1620e6794edbcef4650cee9da00d946"
+        },
+        {
+          "path": "types/permission-lattice.d.ts",
+          "sha256": "1753b241bab3cb3339823145b4ba875d70e0808d22bf6ecdf5ed4daaa8113e41"
+        }
+      ]
+    },
+    {
+      "slug": "dispatch-queue",
+      "name": "Dispatch Chute",
+      "description": "Dispatch Chute depicts an original manga apprentice and uses physical waiting tickets and a sealed envelope moving along the actual worker progress track. Pause freezes the letter; cancel and requeue change real job state.",
+      "files": [
+        {
+          "path": "dispatch-queue/dispatch-queue.js",
+          "sha256": "0485d96b6d0f7c5c022bdfcb2240db9ded641bd9b288cc90cccc12ed58c23e54"
+        },
+        {
+          "path": "dispatch-queue/dispatch-queue.css",
+          "sha256": "b0d827fef5d44599bbcf5abb6a42587de61686acd6b937462d9aed91ae9b9ebb"
+        },
+        {
+          "path": "types/dispatch-queue.d.ts",
+          "sha256": "b7283da44f51d5a5febd2d61aae74ea0f4fd2964c77807a3294a189652a15745"
+        }
+      ]
+    },
+    {
+      "slug": "schema-forge",
+      "name": "Contract Stamp",
+      "description": "Contract Stamp uses an original manga typesetter and four real rule-bound proof stamps. Accepted, rejected and untested states drive the actual preview and speech bubble.",
+      "files": [
+        {
+          "path": "schema-forge/schema-forge.js",
+          "sha256": "cf1f8582a003561f3b23389cafc690a3f9d225ef0b59b5428f60903a9fbbb76b"
+        },
+        {
+          "path": "schema-forge/schema-forge.css",
+          "sha256": "dacacdaf9acd4d324c3c28eae4790c33cbeac125e015ee3203a1fbb6bb6f02cf"
+        },
+        {
+          "path": "types/schema-forge.d.ts",
+          "sha256": "a993346b6b00bd588bd0dcb3c9dd18e4350b699e638e5386632f72842626dc9b"
+        }
+      ]
+    }
+  ],
+  "held": {
+    "packet-route": "Runtime uses three fixed scene-specific original WebP paths; code-only archive would require bundling artwork or a separately requested architecture change."
+  }
+}
