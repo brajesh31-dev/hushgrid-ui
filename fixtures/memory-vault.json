@@ -1,0 +1,63 @@
+{
+  "slug": "memory-vault",
+  "event": "hushgrid-allocation-change",
+  "targetId": "memory-vault",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "capacity": 20,
+    "used": 8,
+    "free": 12,
+    "allocation": {
+      "capture": 3,
+      "analysis": 3,
+      "cache": 2
+    }
+  },
+  "steps": [
+    {
+      "action": "press",
+      "selector": "#allocate-capture",
+      "expect": {
+        "capacity": 20,
+        "used": 20,
+        "free": 0,
+        "allocation": {
+          "capture": 15,
+          "analysis": 3,
+          "cache": 2
+        }
+      },
+      "value": "End"
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"Release Capture units\"]",
+      "expect": {
+        "capacity": 20,
+        "used": 5,
+        "free": 15,
+        "allocation": {
+          "capture": 0,
+          "analysis": 3,
+          "cache": 2
+        }
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#reset",
+      "expect": {
+        "capacity": 20,
+        "used": 8,
+        "free": 12,
+        "allocation": {
+          "capture": 3,
+          "analysis": 3,
+          "cache": 2
+        }
+      }
+    }
+  ]
+}
