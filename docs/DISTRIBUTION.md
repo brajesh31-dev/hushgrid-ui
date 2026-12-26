@@ -10,10 +10,10 @@ The archive contains exact runtime JS, CSS and types, a scoped license, generate
 
 | Channel | Scope | Count |
 |---|---|---:|
-| GitHub Packages (code-only previews) | @brajesh31-dev | 8 |
+| GitHub Packages (eight public code-only previews verified) | @brajesh31-dev | 8 |
 | Public npm personal (stage-ready only) | @brajesh31 | 8 |
 | Public npm organization (stage-ready only) | @brajesh31-dev | 8 |
-| Named umbrella and component GitHub prereleases | repository | 8 |
+| Named umbrella and component GitHub prereleases (verified) | repository | 8 |
 
 Version 0.1.0 is a preview. The umbrella and individual package archives are generated from the same pinned original runtime/style/type bytes. Use a registry-specific npm configuration and never commit credentials. The public npm registry is distinct from GitHub Packages even for the @brajesh31-dev scope. Actual public npm staging is deferred at the owner’s direction. An archive build or GitHub release is not proof of public npm publication.
 
@@ -53,6 +53,8 @@ node tools/prepare-code-only.mjs . /tmp/hushgrid-github brajesh31-dev github EXA
 The hosted archive workflow runs the actual event fixture tests against installed umbrella and individual JS/CSS in the original local documented markup, with original images serving only as test fixtures and not as archive contents. Packet Route is omitted from package mode but is covered by the separate full-source gallery and eight-control contract fixtures. All audio creation/playback is disabled in the contract suite; the original optional cue is tested using a silent invocation mock in the general gallery suite. The eight type declarations mirror actual event detail, and exact initial/action snapshots are versioned under fixtures/.
 
 ## GitHub release process
+
+Publication was completed from exact commit `ca788e231eb003b45975344fa2ae2f0e5fec817c`: eight public GitHub Packages, eight named prereleases, 24 exact release asset digests, and all nine [publication workflow jobs](https://github.com/brajesh31-dev/hushgrid-ui/actions/runs/51966230350) passed. [Releases](https://github.com/brajesh31-dev/hushgrid-ui/releases) · [Durable staging-ready inventory](STAGING-INVENTORY.md). All 21 immutable GitHub-backed jsDelivr runtime/CSS/types matched exact reviewed source; public npm submission is still deferred and npm-backed CDN is not claimed.
 
 The manual GitHub-only workflow requires successful gallery, documentation and staging-ready archives for the exact main commit. It publishes code-only versions to GitHub Packages with public access and preview tag. The umbrella prerelease is v0.1.0 and each original individual control has its own named component release tag and exact tarball/evidence/checksum attachments. Verify the real package listing and all release assets before reporting publication; reconcile any partial results before retrying.
 
