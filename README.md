@@ -136,3 +136,7 @@ The [license](LICENSE) covers the existing original code; illustrations are orig
 - [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) — respectful review.
 - [CHANGELOG](CHANGELOG.md) — actual scope and historical evidence.
 - [Governance](docs/governance.md) — approval, review and release gates.
+
+## Reviewed registry preview boundary
+
+The seven original-code-only control archives plus umbrella preserve JavaScript, CSS and source-specific event detail types; Packet Route remains source-gallery-only with its artwork-dependent scenes. New package workflows prepare eight archives per scope, verify the real source events in both code-only package forms, and publish to GitHub Packages only after exact gates. Public npm actual submission remains deferred. See [distribution and install coordinates](docs/DISTRIBUTION.md).
