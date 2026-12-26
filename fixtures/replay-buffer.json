@@ -1,0 +1,55 @@
+{
+  "slug": "replay-buffer",
+  "event": "hushgrid-replay-change",
+  "targetId": "replay-buffer",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "time": 0,
+    "duration": 24,
+    "queued": 0,
+    "processed": 0,
+    "online": true,
+    "playing": false
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": ".event:nth-of-type(4)",
+      "expect": {
+        "time": 10,
+        "duration": 24,
+        "queued": 6,
+        "processed": 1,
+        "online": false,
+        "playing": false
+      }
+    },
+    {
+      "action": "press",
+      "selector": "#position",
+      "expect": {
+        "time": 24,
+        "duration": 24,
+        "queued": 1,
+        "processed": 8,
+        "online": true,
+        "playing": false
+      },
+      "value": "End"
+    },
+    {
+      "action": "click",
+      "selector": "#reset",
+      "expect": {
+        "time": 0,
+        "duration": 24,
+        "queued": 0,
+        "processed": 0,
+        "online": true,
+        "playing": false
+      }
+    }
+  ]
+}
