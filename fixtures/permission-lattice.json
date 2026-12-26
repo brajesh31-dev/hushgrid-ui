@@ -1,0 +1,202 @@
+{
+  "slug": "permission-lattice",
+  "event": "hushgrid-policy-change",
+  "targetId": "permission-lattice",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "roles": [
+      "Viewer"
+    ],
+    "overrides": {
+      "read": "inherit",
+      "dispatch": "inherit",
+      "retry": "inherit",
+      "inspect": "inherit",
+      "export": "inherit"
+    },
+    "decisions": {
+      "read": {
+        "allowed": true,
+        "reason": "Viewer"
+      },
+      "dispatch": {
+        "allowed": false,
+        "reason": "Default deny"
+      },
+      "retry": {
+        "allowed": false,
+        "reason": "Default deny"
+      },
+      "inspect": {
+        "allowed": false,
+        "reason": "Default deny"
+      },
+      "export": {
+        "allowed": false,
+        "reason": "Default deny"
+      }
+    }
+  },
+  "steps": [
+    {
+      "action": "check",
+      "selector": "#roles .keycard:nth-of-type(2) input",
+      "expect": {
+        "roles": [
+          "Viewer",
+          "Operator"
+        ],
+        "overrides": {
+          "read": "inherit",
+          "dispatch": "inherit",
+          "retry": "inherit",
+          "inspect": "inherit",
+          "export": "inherit"
+        },
+        "decisions": {
+          "read": {
+            "allowed": true,
+            "reason": "Viewer, Operator"
+          },
+          "dispatch": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "retry": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "inspect": {
+            "allowed": false,
+            "reason": "Default deny"
+          },
+          "export": {
+            "allowed": false,
+            "reason": "Default deny"
+          }
+        }
+      }
+    },
+    {
+      "action": "select",
+      "selector": "#override-dispatch",
+      "expect": {
+        "roles": [
+          "Viewer",
+          "Operator"
+        ],
+        "overrides": {
+          "read": "inherit",
+          "dispatch": "deny",
+          "retry": "inherit",
+          "inspect": "inherit",
+          "export": "inherit"
+        },
+        "decisions": {
+          "read": {
+            "allowed": true,
+            "reason": "Viewer, Operator"
+          },
+          "dispatch": {
+            "allowed": false,
+            "reason": "Explicit deny"
+          },
+          "retry": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "inspect": {
+            "allowed": false,
+            "reason": "Default deny"
+          },
+          "export": {
+            "allowed": false,
+            "reason": "Default deny"
+          }
+        }
+      },
+      "value": "deny"
+    },
+    {
+      "action": "select",
+      "selector": "#override-export",
+      "expect": {
+        "roles": [
+          "Viewer",
+          "Operator"
+        ],
+        "overrides": {
+          "read": "inherit",
+          "dispatch": "deny",
+          "retry": "inherit",
+          "inspect": "inherit",
+          "export": "allow"
+        },
+        "decisions": {
+          "read": {
+            "allowed": true,
+            "reason": "Viewer, Operator"
+          },
+          "dispatch": {
+            "allowed": false,
+            "reason": "Explicit deny"
+          },
+          "retry": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "inspect": {
+            "allowed": false,
+            "reason": "Default deny"
+          },
+          "export": {
+            "allowed": true,
+            "reason": "Explicit allow"
+          }
+        }
+      },
+      "value": "allow"
+    },
+    {
+      "action": "click",
+      "selector": "#clear",
+      "expect": {
+        "roles": [
+          "Viewer",
+          "Operator"
+        ],
+        "overrides": {
+          "read": "inherit",
+          "dispatch": "inherit",
+          "retry": "inherit",
+          "inspect": "inherit",
+          "export": "inherit"
+        },
+        "decisions": {
+          "read": {
+            "allowed": true,
+            "reason": "Viewer, Operator"
+          },
+          "dispatch": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "retry": {
+            "allowed": true,
+            "reason": "Operator"
+          },
+          "inspect": {
+            "allowed": false,
+            "reason": "Default deny"
+          },
+          "export": {
+            "allowed": false,
+            "reason": "Default deny"
+          }
+        }
+      }
+    }
+  ]
+}
