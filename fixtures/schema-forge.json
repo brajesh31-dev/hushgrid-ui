@@ -1,0 +1,139 @@
+{
+  "slug": "schema-forge",
+  "event": "hushgrid-validation-change",
+  "targetId": "schema-forge",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "valid": true,
+    "syntax": true,
+    "checks": [
+      {
+        "key": "id",
+        "passed": true
+      },
+      {
+        "key": "priority",
+        "passed": true
+      },
+      {
+        "key": "enabled",
+        "passed": true
+      },
+      {
+        "key": "tags",
+        "passed": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "#payload",
+      "expect": {
+        "valid": false,
+        "syntax": false,
+        "checks": [
+          {
+            "key": "id",
+            "passed": false
+          },
+          {
+            "key": "priority",
+            "passed": false
+          },
+          {
+            "key": "enabled",
+            "passed": false
+          },
+          {
+            "key": "tags",
+            "passed": false
+          }
+        ]
+      },
+      "value": "{"
+    },
+    {
+      "action": "fill",
+      "selector": "#payload",
+      "expect": {
+        "valid": false,
+        "syntax": true,
+        "checks": [
+          {
+            "key": "id",
+            "passed": false
+          },
+          {
+            "key": "priority",
+            "passed": false
+          },
+          {
+            "key": "enabled",
+            "passed": false
+          },
+          {
+            "key": "tags",
+            "passed": false
+          }
+        ]
+      },
+      "value": "[]"
+    },
+    {
+      "action": "fill",
+      "selector": "#payload",
+      "expect": {
+        "valid": false,
+        "syntax": true,
+        "checks": [
+          {
+            "key": "id",
+            "passed": false
+          },
+          {
+            "key": "priority",
+            "passed": false
+          },
+          {
+            "key": "enabled",
+            "passed": false
+          },
+          {
+            "key": "tags",
+            "passed": true
+          }
+        ]
+      },
+      "value": "{\"id\":\"\",\"priority\":7,\"enabled\":\"true\",\"tags\":[\"ok\"]}"
+    },
+    {
+      "action": "click",
+      "selector": "#reset",
+      "expect": {
+        "valid": true,
+        "syntax": true,
+        "checks": [
+          {
+            "key": "id",
+            "passed": true
+          },
+          {
+            "key": "priority",
+            "passed": true
+          },
+          {
+            "key": "enabled",
+            "passed": true
+          },
+          {
+            "key": "tags",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
