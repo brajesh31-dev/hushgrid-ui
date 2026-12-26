@@ -1,0 +1,104 @@
+{
+  "slug": "dispatch-queue",
+  "event": "hushgrid-queue-change",
+  "targetId": "dispatch-queue",
+  "bubbles": true,
+  "composed": false,
+  "cancelable": false,
+  "initial": {
+    "waiting": [
+      {
+        "id": 1,
+        "name": "Index archive"
+      },
+      {
+        "id": 2,
+        "name": "Render thumbnail"
+      },
+      {
+        "id": 3,
+        "name": "Verify manifest"
+      }
+    ],
+    "current": null,
+    "history": [],
+    "running": false,
+    "paused": false
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": "button[data-focus=\"3-up\"]",
+      "expect": {
+        "waiting": [
+          {
+            "id": 1,
+            "name": "Index archive"
+          },
+          {
+            "id": 3,
+            "name": "Verify manifest"
+          },
+          {
+            "id": 2,
+            "name": "Render thumbnail"
+          }
+        ],
+        "current": null,
+        "history": [],
+        "running": false,
+        "paused": false
+      }
+    },
+    {
+      "action": "click",
+      "selector": "button[data-focus=\"2-cancel\"]",
+      "expect": {
+        "waiting": [
+          {
+            "id": 1,
+            "name": "Index archive"
+          },
+          {
+            "id": 3,
+            "name": "Verify manifest"
+          }
+        ],
+        "current": null,
+        "history": [
+          {
+            "id": 2,
+            "name": "Render thumbnail",
+            "state": "Cancelled"
+          }
+        ],
+        "running": false,
+        "paused": false
+      }
+    },
+    {
+      "action": "click",
+      "selector": "button[data-focus=\"2-requeue\"]",
+      "expect": {
+        "waiting": [
+          {
+            "id": 1,
+            "name": "Index archive"
+          },
+          {
+            "id": 3,
+            "name": "Verify manifest"
+          },
+          {
+            "id": 2,
+            "name": "Render thumbnail"
+          }
+        ],
+        "current": null,
+        "history": [],
+        "running": false,
+        "paused": false
+      }
+    }
+  ]
+}
