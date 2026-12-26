@@ -15,6 +15,17 @@ const server=http.createServer((req,res)=>{
   try{
     for(const size of [930,390,320]){
       const page=await browser.newPage({viewport:{width:size,height:900},reducedMotion:size===320?'reduce':'no-preference'});
+      // Preserve optional cue state and invocation verification without generating or playing audio.
+      await page.addInitScript(()=>{
+        const calls={contexts:0,starts:0,stops:0};window.__silentCueCalls=calls;
+        const param=()=>({setValueAtTime(){},exponentialRampToValueAtTime(){}});
+        window.AudioContext=class {
+          constructor(){calls.contexts++;this.currentTime=0;this.destination={};}
+          async resume(){}
+          createGain(){return {gain:param(),connect(target){return target},disconnect(){}};}
+          createOscillator(){return {frequency:param(),connect(target){return target},start(){calls.starts++;},stop(){calls.stops++;},disconnect(){}};}
+        };
+      });
       const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+': '+r.url())});
       await page.goto('http://127.0.0.1:'+server.address().port+'/packet-route/index.html');
       await page.locator('#route').waitFor();
@@ -49,9 +60,13 @@ const server=http.createServer((req,res)=>{
       assert.equal(await page.locator('#route').textContent(),'Aster');
       assert.equal(await page.locator('#latency').textContent(),'0 ms');
       await page.locator('#destination').selectOption('F');
+      assert.deepEqual(await page.evaluate(()=>window.__silentCueCalls),{contexts:0,starts:0,stops:0});
       await page.locator('#sound').check();
       await page.getByRole('button',{name:'Reverse origin and destination'}).click();
       assert.equal(await page.locator('#origin').inputValue(),'F');
+      await page.waitForFunction(()=>window.__silentCueCalls.starts===1&&window.__silentCueCalls.stops===1);
+      assert.deepEqual(await page.evaluate(()=>window.__silentCueCalls),{contexts:1,starts:1,stops:1});
+      await page.locator('#sound').uncheck();
       if(size===320)assert.equal(await page.locator('.pulse').evaluate(el=>getComputedStyle(el).animationName),'none');
       assert.deepEqual(errors,[]);
       await page.close();
